@@ -14,18 +14,29 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'http://127.0.0.1:5173',
-  ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()) : []),
+  ...(process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim().replace(/\/+$/, ''))
+    : []),
 ];
 
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true,
+const isSameOrigin = (origin, req) => {
+  try {
+    const originHost = new URL(origin).host;
+    const reqHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+    return Boolean(reqHost) && originHost === reqHost;
+  } catch {
+    return false;
+  }
+};
+
+app.use(cors((req, callback) => {
+  const rawOrigin = req.header('Origin');
+  if (!rawOrigin) {
+    return callback(null, { origin: true, credentials: true });
+  }
+  const normalizedOrigin = rawOrigin.replace(/\/+$/, '');
+  const allowed = allowedOrigins.includes(normalizedOrigin) || isSameOrigin(normalizedOrigin, req);
+  return callback(null, { origin: allowed, credentials: true });
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
