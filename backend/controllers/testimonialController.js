@@ -13,24 +13,42 @@ const getAll = async (req, res) => {
   }
 };
 
-// POST /api/testimonials — admin only
+// POST /api/testimonials — publik (kirim feedback & tampil ke testimoni)
 const create = async (req, res) => {
   try {
-    const { customer_name, role_title, avatar_url, message, rating } = req.body;
+    const customerName = String(req.body.customer_name || '').trim();
+    const roleTitle = String(req.body.role_title || '').trim() || 'Pelanggan';
+    const message = String(req.body.message || '').trim();
+    const avatarUrl = req.body.avatar_url ? String(req.body.avatar_url).trim() : null;
+    const parsedRating = parseInt(req.body.rating, 10);
+    const rating = Number.isFinite(parsedRating) ? Math.min(5, Math.max(1, parsedRating)) : 5;
 
-    if (!customer_name || !message) {
-      return res.status(400).json({ success: false, message: 'Nama dan pesan wajib diisi.' });
+    if (customerName.length < 2 || message.length < 3) {
+      return res.status(400).json({
+        success: false,
+        message: 'Nama minimal 2 karakter dan feedback minimal 3 karakter.',
+      });
     }
 
     const [result] = await pool.query(
       'INSERT INTO testimonials (customer_name, role_title, avatar_url, message, rating) VALUES (?, ?, ?, ?, ?)',
-      [customer_name, role_title || 'Pelanggan', avatar_url || null, message, rating || 5]
+      [customerName.slice(0, 100), roleTitle.slice(0, 100), avatarUrl, message.slice(0, 1000), rating]
     );
+
+    const [rows] = await pool.query('SELECT * FROM testimonials WHERE id = ?', [result.insertId]);
 
     res.status(201).json({
       success: true,
-      message: 'Testimoni berhasil ditambahkan.',
-      data: { id: result.insertId },
+      message: 'Terima kasih! Feedback Anda berhasil dikirim dan langsung tampil di testimoni.',
+      data: rows[0] || {
+        id: result.insertId,
+        customer_name: customerName,
+        role_title: roleTitle,
+        avatar_url: avatarUrl,
+        message,
+        rating,
+        is_active: 1,
+      },
     });
   } catch (error) {
     console.error('Create testimonial error:', error);

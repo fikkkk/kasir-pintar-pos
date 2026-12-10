@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ShoppingCart, BookOpen, BarChart3, Package, ArrowRight, Search,
   Play, Volume2, Video, Image as ImageIcon, FileText, Globe,
-  CheckCircle2, Phone, Mail, MapPin, Send, HelpCircle,
+  CheckCircle2, Phone, Mail, MapPin, Send, HelpCircle, Star,
 } from 'lucide-react';
 import HeroBanner from '../components/home/HeroBanner';
 import CTASection from '../components/home/CTASection';
@@ -17,9 +17,16 @@ const HomePage = () => {
   const [searchParams] = useSearchParams();
   const initialSearch = searchParams.get('search') || '';
   const [products, setProducts] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
   const [search, setSearch] = useState(initialSearch);
   const [activeMediaTab, setActiveMediaTab] = useState('video');
-  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [feedbackForm, setFeedbackForm] = useState({
+    customer_name: '',
+    role_title: '',
+    rating: 5,
+    message: '',
+  });
+  const [submittingFeedback, setSubmittingFeedback] = useState(false);
 
   useEffect(() => {
     setSearch(searchParams.get('search') || '');
@@ -31,10 +38,30 @@ const HomePage = () => {
       .catch(() => {});
   }, [search]);
 
-  const handleContactSubmit = (e) => {
+  useEffect(() => {
+    api.get('/testimonials')
+      .then((res) => setTestimonials(res.data.data || []))
+      .catch(() => {});
+  }, []);
+
+  const handleFeedbackSubmit = async (e) => {
     e.preventDefault();
-    toast.success('Pesan Anda telah terkirim! Tim kami akan segera menghubungi Anda.');
-    setContactForm({ name: '', email: '', message: '' });
+    if (submittingFeedback) return;
+
+    setSubmittingFeedback(true);
+    try {
+      const res = await api.post('/testimonials', feedbackForm);
+      if (res.data?.data) {
+        setTestimonials((prev) => [res.data.data, ...prev]);
+      }
+      toast.success(res.data?.message || 'Feedback berhasil dikirim dan langsung tampil di testimoni!');
+      setFeedbackForm({ customer_name: '', role_title: '', rating: 5, message: '' });
+      document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' });
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Gagal mengirim feedback.');
+    } finally {
+      setSubmittingFeedback(false);
+    }
   };
 
   return (
@@ -308,52 +335,54 @@ const HomePage = () => {
       <CTASection />
 
       {/* 6. Testimonials */}
-      <Testimonials />
+      <Testimonials testimonials={testimonials} />
 
       {/* 7. Subscriber Opt-In (Newsletter) */}
       <SubscriberForm />
 
-      {/* 8. Contact Section (#contact) */}
-      <section id="contact" className="py-16 bg-gray-50 border-t border-gray-200">
+      {/* 8. Feedback Section (#contact) */}
+      <section id="contact" className="py-16 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-10">
-            <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">Hubungi Kami</span>
-            <h2 className="text-3xl font-extrabold text-gray-900 mt-1">Contact &amp; Dukungan Toko</h2>
-            <p className="text-gray-500 mt-2">Butuh bantuan implementasi atau demo aplikasi kasir? Hubungi tim kami.</p>
+            <span className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Feedback Pengguna</span>
+            <h2 className="text-3xl font-extrabold text-slate-900 mt-1">Feedback &amp; Dukungan Toko</h2>
+            <p className="text-slate-500 mt-2">
+              Bagikan pengalaman atau saran Anda menggunakan Kasir Pintar POS — feedback akan langsung tampil di bagian Testimoni.
+            </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm space-y-6">
-              <h3 className="text-xl font-bold text-gray-900">Informasi Perusahaan</h3>
-              <div className="space-y-4 text-sm text-gray-600">
+            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm space-y-6">
+              <h3 className="text-xl font-bold text-slate-900">Informasi Toko &amp; Layanan</h3>
+              <div className="space-y-4 text-sm text-slate-600">
                 <div className="flex items-start gap-3">
-                  <MapPin size={20} className="text-blue-600 flex-shrink-0 mt-0.5" />
+                  <MapPin size={20} className="text-slate-700 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-gray-800">Kantor Pusat</p>
+                    <p className="font-semibold text-slate-800">Kantor Pusat</p>
                     <p>Jl. Teknologi No. 42, Jakarta Selatan 12345</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Phone size={20} className="text-blue-600 flex-shrink-0 mt-0.5" />
+                  <Phone size={20} className="text-slate-700 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-gray-800">Telepon / WhatsApp</p>
+                    <p className="font-semibold text-slate-800">Telepon / WhatsApp</p>
                     <p>(021) 1234-5678 / 0812-3456-7890</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mail size={20} className="text-blue-600 flex-shrink-0 mt-0.5" />
+                  <Mail size={20} className="text-slate-700 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-gray-800">Email Resmi</p>
+                    <p className="font-semibold text-slate-800">Email Resmi</p>
                     <p>info@kasirpintar-pos.co.id</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Globe size={20} className="text-blue-600 flex-shrink-0 mt-0.5" />
+                  <Globe size={20} className="text-slate-700 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-gray-800">Website Resmi</p>
+                    <p className="font-semibold text-slate-800">Website Resmi</p>
                     <a
                       href={SITE_URL}
-                      className="font-mono text-blue-600 hover:underline break-all"
+                      className="font-mono text-slate-800 hover:underline break-all"
                     >
                       {SITE_URL}
                     </a>
@@ -362,44 +391,67 @@ const HomePage = () => {
               </div>
             </div>
 
-            <form onSubmit={handleContactSubmit} className="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm space-y-4">
-              <h3 className="text-xl font-bold text-gray-900">Kirim Pesan</h3>
+            <form onSubmit={handleFeedbackSubmit} className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm space-y-4">
+              <h3 className="text-xl font-bold text-slate-900">Kirim Feedback</h3>
               <div>
-                <label className="text-xs font-semibold text-gray-600 mb-1 block">Nama Lengkap</label>
+                <label className="text-xs font-semibold text-slate-600 mb-1 block">Nama Lengkap</label>
                 <input
                   type="text"
                   required
-                  value={contactForm.name}
-                  onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                  value={feedbackForm.customer_name}
+                  onChange={(e) => setFeedbackForm({ ...feedbackForm, customer_name: e.target.value })}
                   placeholder="Nama Anda"
                   className="input-field"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-gray-600 mb-1 block">Email</label>
+                <label className="text-xs font-semibold text-slate-600 mb-1 block">Usaha / Peran (Opsional)</label>
                 <input
-                  type="email"
-                  required
-                  value={contactForm.email}
-                  onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                  placeholder="nama@email.com"
+                  type="text"
+                  value={feedbackForm.role_title}
+                  onChange={(e) => setFeedbackForm({ ...feedbackForm, role_title: e.target.value })}
+                  placeholder="Contoh: Pemilik Warung Maju / Kasir"
                   className="input-field"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-gray-600 mb-1 block">Pesan</label>
+                <label className="text-xs font-semibold text-slate-600 mb-1.5 block">Rating</label>
+                <div className="flex items-center gap-1.5">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setFeedbackForm({ ...feedbackForm, rating: star })}
+                      className="p-1 rounded-md hover:bg-slate-100 transition-colors"
+                      aria-label={`Beri ${star} bintang`}
+                    >
+                      <Star
+                        size={22}
+                        className={star <= feedbackForm.rating ? 'text-amber-500 fill-amber-500' : 'text-slate-300'}
+                      />
+                    </button>
+                  ))}
+                  <span className="text-xs text-slate-500 ml-2">{feedbackForm.rating} / 5</span>
+                </div>
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-slate-600 mb-1 block">Feedback / Ulasan</label>
                 <textarea
                   rows="3"
                   required
-                  value={contactForm.message}
-                  onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                  placeholder="Tulis pertanyaan atau kebutuhan bisnis Anda..."
+                  value={feedbackForm.message}
+                  onChange={(e) => setFeedbackForm({ ...feedbackForm, message: e.target.value })}
+                  placeholder="Tulis pengalaman atau masukan Anda..."
                   className="input-field"
                 />
               </div>
-              <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
+              <button
+                type="submit"
+                disabled={submittingFeedback}
+                className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-60"
+              >
                 <Send size={16} />
-                Kirim Pesan
+                {submittingFeedback ? 'Mengirim Feedback...' : 'Kirim Feedback'}
               </button>
             </form>
           </div>

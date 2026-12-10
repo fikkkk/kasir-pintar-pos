@@ -56,15 +56,15 @@ const LiveChat = () => {
           style={{ height: '450px' }}
         >
           {/* Header */}
-          <div className="bg-blue-600 text-white px-4 py-3 flex items-center justify-between flex-shrink-0">
+          <div className="bg-slate-900 text-white px-4 py-3 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+              <div className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center">
                 <Bot size={18} />
               </div>
               <div>
                 <p className="text-sm font-semibold">Live Chat Support</p>
-                <p className="text-[11px] text-blue-200 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-green-400 rounded-full" />
+                <p className="text-[11px] text-slate-300 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
                   Online
                 </p>
               </div>
@@ -80,17 +80,17 @@ const LiveChat = () => {
               <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`flex items-end gap-1.5 max-w-[80%] ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}>
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
-                    msg.sender === 'user' ? 'bg-blue-600' : 'bg-gray-300'
+                    msg.sender === 'user' ? 'bg-slate-900' : 'bg-slate-300'
                   }`}>
-                    {msg.sender === 'user' ? <User size={12} className="text-white" /> : <Bot size={12} className="text-gray-600" />}
+                    {msg.sender === 'user' ? <User size={12} className="text-white" /> : <Bot size={12} className="text-slate-700" />}
                   </div>
                   <div className={`px-3 py-2 rounded-xl text-sm ${
                     msg.sender === 'user'
-                      ? 'bg-blue-600 text-white rounded-br-sm'
-                      : 'bg-white text-gray-700 border border-gray-200 rounded-bl-sm shadow-sm'
+                      ? 'bg-slate-900 text-white rounded-br-sm'
+                      : 'bg-white text-slate-700 border border-slate-200 rounded-bl-sm shadow-sm'
                   }`}>
                     <p>{msg.text}</p>
-                    <p className={`text-[10px] mt-1 ${msg.sender === 'user' ? 'text-blue-200' : 'text-gray-400'}`}>
+                    <p className={`text-[10px] mt-1 ${msg.sender === 'user' ? 'text-slate-300' : 'text-slate-400'}`}>
                       {formatTime(msg.time)}
                     </p>
                   </div>
@@ -109,12 +109,12 @@ const LiveChat = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-full focus:ring-2 focus:ring-slate-400 focus:border-slate-500 outline-none"
               />
               <button
                 onClick={handleSend}
                 disabled={!input.trim()}
-                className="w-9 h-9 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors disabled:opacity-40"
+                className="w-9 h-9 bg-slate-900 text-white rounded-full flex items-center justify-center hover:bg-slate-800 transition-colors disabled:opacity-40"
               >
                 <Send size={16} />
               </button>
@@ -126,8 +126,8 @@ const LiveChat = () => {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 ${
-          isOpen ? 'bg-gray-700 hover:bg-gray-800 rotate-0' : 'bg-blue-600 hover:bg-blue-700 hover:scale-110'
+        className={`w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 ${
+          isOpen ? 'bg-slate-700 hover:bg-slate-800 rotate-0' : 'bg-slate-900 hover:bg-slate-800 hover:scale-105'
         }`}
       >
         {isOpen ? <X size={24} className="text-white" /> : <MessageCircle size={24} className="text-white" />}

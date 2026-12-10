@@ -54,7 +54,7 @@ const Navbar = () => {
     { path: '/transactions', label: 'Laporan', icon: BarChart3, show: true },
     { path: '/materi', label: 'Materi Website', icon: BookOpen, show: true },
     { path: '/quiz', label: 'Kuis & Latihan', icon: HelpCircle, show: true },
-    { path: '/#contact', label: 'Contact', icon: Phone, show: true, isHash: true },
+    { path: '/#contact', label: 'Feedback', icon: Phone, show: true, isHash: true },
   ];
 
   const handleNavClick = (link) => {
