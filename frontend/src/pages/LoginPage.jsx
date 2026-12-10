@@ -28,8 +28,8 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-blue-50 via-white to-indigo-50">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl border border-gray-100 p-8 animate-fade-in">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-slate-50">
+      <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8 animate-fade-in">
         <div className="text-center mb-8">
           <img src="/logo.svg" alt="Kasir Pintar" className="w-14 h-14 mx-auto mb-3" />
           <h1 className="text-2xl font-extrabold text-gray-900">Login Kasir Pintar</h1>
@@ -87,26 +87,26 @@ const LoginPage = () => {
 
         {/* Demo Account Helper */}
         <div className="mt-6 pt-6 border-t border-gray-100">
-          <p className="text-xs font-semibold text-gray-500 mb-2.5 flex items-center gap-1.5">
-            <ShieldCheck size={14} className="text-blue-600" />
+          <p className="text-xs font-semibold text-slate-500 mb-2.5 flex items-center gap-1.5">
+            <ShieldCheck size={14} className="text-slate-700" />
             Akun Demo (Klik untuk isi otomatis):
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => quickFill('admin', 'admin123')}
-              className="text-left p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors"
+              className="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
             >
-              <p className="text-xs font-bold text-blue-800">Admin (Full Akses)</p>
-              <p className="text-[11px] font-mono text-blue-600">admin / admin123</p>
+              <p className="text-xs font-bold text-slate-800">Admin (Full Akses)</p>
+              <p className="text-[11px] font-mono text-slate-600">admin / admin123</p>
             </button>
             <button
               type="button"
               onClick={() => quickFill('kasir1', 'kasir123')}
-              className="text-left p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors"
+              className="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
             >
-              <p className="text-xs font-bold text-emerald-800">Kasir (POS &amp; Hari Ini)</p>
-              <p className="text-[11px] font-mono text-emerald-600">kasir1 / kasir123</p>
+              <p className="text-xs font-bold text-slate-800">Kasir (POS &amp; Hari Ini)</p>
+              <p className="text-[11px] font-mono text-slate-600">kasir1 / kasir123</p>
             </button>
           </div>
         </div>

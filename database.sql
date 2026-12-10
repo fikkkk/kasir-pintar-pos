@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS transactions (
   total_amount DECIMAL(14,2) NOT NULL DEFAULT 0,
   paid_amount DECIMAL(14,2) NOT NULL DEFAULT 0,
   change_amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  payment_method VARCHAR(30) NOT NULL DEFAULT 'tunai',
   transaction_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   notes VARCHAR(255) DEFAULT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -260,12 +261,12 @@ INSERT INTO subscribers (email) VALUES
 -- -------------------------------------------------------
 -- Transactions (data dummy - 5 transaksi hari ini)
 -- -------------------------------------------------------
-INSERT INTO transactions (invoice_number, user_id, total_amount, paid_amount, change_amount, transaction_date) VALUES
-('INV-20261125-001', 2, 25500, 30000, 4500, '2026-11-25 08:15:00'),
-('INV-20261125-002', 2, 52000, 55000, 3000, '2026-11-25 09:30:00'),
-('INV-20261125-003', 3, 18000, 20000, 2000, '2026-11-25 10:45:00'),
-('INV-20261125-004', 2, 73500, 80000, 6500, '2026-11-25 13:20:00'),
-('INV-20261125-005', 3, 31500, 35000, 3500, '2026-11-25 15:00:00');
+INSERT INTO transactions (invoice_number, user_id, total_amount, paid_amount, change_amount, payment_method, transaction_date) VALUES
+('INV-20261125-001', 2, 25500, 30000, 4500, 'tunai', '2026-11-25 08:15:00'),
+('INV-20261125-002', 2, 52000, 52000, 0, 'qris', '2026-11-25 09:30:00'),
+('INV-20261125-003', 3, 18000, 20000, 2000, 'tunai', '2026-11-25 10:45:00'),
+('INV-20261125-004', 2, 73500, 73500, 0, 'transfer', '2026-11-25 13:20:00'),
+('INV-20261125-005', 3, 31500, 35000, 3500, 'tunai', '2026-11-25 15:00:00');
 
 -- Detail transaksi 1: Indomie Goreng x3, Aqua 600ml x2, Teh Pucuk x2
 INSERT INTO transaction_details (transaction_id, product_id, product_name, product_barcode, quantity, unit_price, subtotal) VALUES

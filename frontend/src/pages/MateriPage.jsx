@@ -31,20 +31,20 @@ const MateriPage = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-2xl p-6 md:p-8 text-white mb-6 shadow-lg">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 text-white mb-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
-              📚 Modul Edukasi Komprehensif
+            <span className="inline-block px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold mb-2">
+              Modul Edukasi Komprehensif
             </span>
             <h1 className="text-2xl md:text-3xl font-extrabold">Materi &amp; Edukasi Website</h1>
-            <p className="text-blue-100 text-sm mt-1 max-w-2xl">
+            <p className="text-slate-300 text-sm mt-1 max-w-2xl">
               Pelajari konsep dasar website, struktur URL, 7 tujuan website, tahapan pembuatan web, cara kerja browser &amp; search engine (SERP), serta 12 kosakata wajib.
             </p>
           </div>
           <Link
             to="/quiz"
-            className="inline-flex items-center gap-2 bg-white text-blue-700 font-bold py-3 px-5 rounded-xl hover:bg-gray-100 transition-all shadow-md flex-shrink-0 text-sm"
+            className="inline-flex items-center gap-2 bg-white text-slate-900 font-bold py-3 px-5 rounded-xl hover:bg-slate-100 transition-colors shadow-sm flex-shrink-0 text-sm"
           >
             <HelpCircle size={18} />
             Uji Pemahaman di Kuis (1–6)
@@ -62,10 +62,10 @@ const MateriPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                 active
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
               }`}
             >
               <Icon size={16} />

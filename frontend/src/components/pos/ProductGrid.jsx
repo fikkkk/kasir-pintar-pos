@@ -48,34 +48,34 @@ const ProductGrid = ({ products, categories, search, setSearch, selectedCategory
                 disabled={product.stock <= 0}
                 className={`group text-left p-3 rounded-xl border-2 transition-all duration-200 ${
                   product.stock <= 0
-                    ? 'border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed'
-                    : 'border-gray-200 bg-white hover:border-blue-400 hover:shadow-md active:scale-[0.98] cursor-pointer'
+                    ? 'border-slate-200 bg-slate-50 opacity-60 cursor-not-allowed'
+                    : 'border-slate-200 bg-white hover:border-slate-400 hover:shadow-sm active:scale-[0.98] cursor-pointer'
                 }`}
               >
                 <div className="relative mb-2">
                   <img
-                    src={product.image_url || `https://placehold.co/200x200/E5E7EB/9CA3AF?text=${encodeURIComponent(product.name.substring(0, 8))}`}
+                    src={product.image_url || `https://placehold.co/200x200/E2E8F0/64748B?text=${encodeURIComponent(product.name.substring(0, 8))}`}
                     alt={product.name}
-                    className="w-full h-24 object-cover rounded-lg bg-gray-100"
+                    className="w-full h-24 object-cover rounded-lg bg-slate-100"
                     loading="lazy"
                   />
                   {product.stock <= 5 && product.stock > 0 && (
-                    <span className="absolute top-1 right-1 text-[10px] bg-amber-500 text-white px-1.5 py-0.5 rounded-full font-bold">
+                    <span className="absolute top-1 right-1 text-[10px] bg-amber-600 text-white px-1.5 py-0.5 rounded-full font-bold">
                       Sisa {product.stock}
                     </span>
                   )}
                   {product.stock <= 0 && (
-                    <span className="absolute top-1 right-1 text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded-full font-bold">
+                    <span className="absolute top-1 right-1 text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded-full font-bold">
                       Habis
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-400 font-mono">{product.barcode}</p>
-                <p className="text-sm font-semibold text-gray-800 leading-tight mt-0.5 line-clamp-2">{product.name}</p>
-                <p className="text-sm font-bold text-blue-600 mt-1">
+                <p className="text-xs text-slate-400 font-mono">{product.barcode}</p>
+                <p className="text-sm font-semibold text-slate-800 leading-tight mt-0.5 line-clamp-2">{product.name}</p>
+                <p className="text-sm font-bold text-slate-900 mt-1">
                   Rp {Number(product.sell_price).toLocaleString('id-ID')}
                 </p>
-                <p className="text-[11px] text-gray-400 mt-0.5">Stok: {product.stock}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">Stok: {product.stock}</p>
               </button>
             ))}
           </div>

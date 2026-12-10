@@ -1,18 +1,25 @@
 const pool = require('../config/db');
 
+const VALID_PAYMENT_METHODS = ['tunai', 'qris', 'transfer', 'debit'];
+
 // POST /api/transactions — buat transaksi baru
 const create = async (req, res) => {
   const connection = await pool.getConnection();
 
   try {
-    const { items, paid_amount, notes } = req.body;
+    const { items, paid_amount, payment_method = 'tunai', notes } = req.body;
+    const normalizedMethod = String(payment_method || 'tunai').trim().toLowerCase();
 
     // Validasi
     if (!items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ success: false, message: 'Keranjang belanja kosong.' });
     }
 
-    if (!paid_amount || paid_amount <= 0) {
+    if (!VALID_PAYMENT_METHODS.includes(normalizedMethod)) {
+      return res.status(400).json({ success: false, message: 'Metode pembayaran tidak valid.' });
+    }
+
+    if (normalizedMethod === 'tunai' && (!paid_amount || Number(paid_amount) <= 0)) {
       return res.status(400).json({ success: false, message: 'Jumlah bayar wajib diisi.' });
     }
 
@@ -59,15 +66,18 @@ const create = async (req, res) => {
       });
     }
 
-    if (paid_amount < totalAmount) {
+    const effectivePaidAmount =
+      normalizedMethod === 'tunai' ? Number(paid_amount) : Number(paid_amount) || totalAmount;
+
+    if (effectivePaidAmount < totalAmount) {
       await connection.rollback();
       return res.status(400).json({
         success: false,
-        message: `Uang bayar (Rp ${paid_amount.toLocaleString()}) kurang dari total (Rp ${totalAmount.toLocaleString()}).`,
+        message: `Uang bayar (Rp ${effectivePaidAmount.toLocaleString()}) kurang dari total (Rp ${totalAmount.toLocaleString()}).`,
       });
     }
 
-    const changeAmount = paid_amount - totalAmount;
+    const changeAmount = normalizedMethod === 'tunai' ? effectivePaidAmount - totalAmount : 0;
 
     // Generate nomor invoice: INV-YYYYMMDD-XXX
     const now = new Date();
@@ -88,9 +98,9 @@ const create = async (req, res) => {
 
     // Insert header transaksi
     const [txResult] = await connection.query(
-      `INSERT INTO transactions (invoice_number, user_id, total_amount, paid_amount, change_amount, transaction_date, notes)
-       VALUES (?, ?, ?, ?, ?, NOW(), ?)`,
-      [invoiceNumber, req.user.id, totalAmount, paid_amount, changeAmount, notes || null]
+      `INSERT INTO transactions (invoice_number, user_id, total_amount, paid_amount, change_amount, payment_method, transaction_date, notes)
+       VALUES (?, ?, ?, ?, ?, ?, NOW(), ?)`,
+      [invoiceNumber, req.user.id, totalAmount, effectivePaidAmount, changeAmount, normalizedMethod, notes || null]
     );
 
     const transactionId = txResult.insertId;
@@ -116,8 +126,10 @@ const create = async (req, res) => {
         id: transactionId,
         invoice_number: invoiceNumber,
         total_amount: totalAmount,
-        paid_amount,
+        paid_amount: effectivePaidAmount,
         change_amount: changeAmount,
+        payment_method: normalizedMethod,
+        notes: notes || null,
         items: validatedItems,
         transaction_date: now,
         cashier: req.user.full_name,
@@ -135,7 +147,7 @@ const create = async (req, res) => {
 // GET /api/transactions?date=&start_date=&end_date=&page=&limit=
 const getAll = async (req, res) => {
   try {
-    const { date, start_date, end_date, page = 1, limit = 20 } = req.query;
+    const { date, start_date, end_date, payment_method, page = 1, limit = 20 } = req.query;
     const offset = (parseInt(page) - 1) * parseInt(limit);
 
     let query = `
@@ -157,6 +169,11 @@ const getAll = async (req, res) => {
     } else if (start_date && end_date) {
       query += ' AND DATE(t.transaction_date) BETWEEN ? AND ?';
       params.push(start_date, end_date);
+    }
+
+    if (payment_method && VALID_PAYMENT_METHODS.includes(payment_method.toLowerCase())) {
+      query += ' AND t.payment_method = ?';
+      params.push(payment_method.toLowerCase());
     }
 
     // Count

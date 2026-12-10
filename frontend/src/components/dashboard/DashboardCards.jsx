@@ -8,43 +8,39 @@ const DashboardCards = ({ summary, weeklySales }) => {
       title: 'Pendapatan Hari Ini',
       value: `Rp ${Number(summary?.total_revenue || 0).toLocaleString('id-ID')}`,
       icon: DollarSign,
-      color: 'bg-emerald-500',
-      bgLight: 'bg-emerald-50',
+      color: 'bg-slate-900',
       textColor: 'text-emerald-700',
     },
     {
       title: 'Total Transaksi',
       value: summary?.total_transactions || 0,
       icon: ShoppingBag,
-      color: 'bg-blue-500',
-      bgLight: 'bg-blue-50',
-      textColor: 'text-blue-700',
+      color: 'bg-slate-800',
+      textColor: 'text-slate-900',
     },
     {
       title: 'Jumlah Produk',
       value: summary?.total_products || 0,
       icon: Package,
-      color: 'bg-purple-500',
-      bgLight: 'bg-purple-50',
-      textColor: 'text-purple-700',
+      color: 'bg-slate-700',
+      textColor: 'text-slate-900',
     },
     {
       title: 'Stok Menipis',
       value: summary?.low_stock_count || 0,
       icon: AlertTriangle,
-      color: 'bg-amber-500',
-      bgLight: 'bg-amber-50',
-      textColor: 'text-amber-700',
+      color: (summary?.low_stock_count || 0) > 0 ? 'bg-amber-600' : 'bg-slate-700',
+      textColor: (summary?.low_stock_count || 0) > 0 ? 'text-amber-700' : 'text-slate-900',
       alert: (summary?.low_stock_count || 0) > 0,
     },
   ];
 
   // Simulasi Analytics
   const analytics = [
-    { label: 'Traffic Pengunjung', value: '1,247', change: '+12.5%', icon: TrendingUp, color: 'text-emerald-600' },
-    { label: 'Visitor Hari Ini', value: '89', change: '+5.2%', icon: Users, color: 'text-blue-600' },
-    { label: 'Page Views', value: '3,491', change: '+8.1%', icon: Eye, color: 'text-purple-600' },
-    { label: 'Page Optimization', value: '92%', change: 'Good', icon: Gauge, color: 'text-emerald-600' },
+    { label: 'Traffic Pengunjung', value: '1,247', change: '+12.5%', icon: TrendingUp, color: 'text-emerald-700' },
+    { label: 'Visitor Hari Ini', value: '89', change: '+5.2%', icon: Users, color: 'text-slate-700' },
+    { label: 'Page Views', value: '3,491', change: '+8.1%', icon: Eye, color: 'text-slate-700' },
+    { label: 'Page Optimization', value: '92%', change: 'Good', icon: Gauge, color: 'text-emerald-700' },
   ];
 
   const visitorRegions = [
@@ -108,7 +104,7 @@ const DashboardCards = ({ summary, weeklySales }) => {
                 <span className="text-sm text-gray-600 w-28 flex-shrink-0">{r.region}</span>
                 <div className="flex-1 bg-gray-100 rounded-full h-5 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-end pr-2 transition-all duration-500"
+                    className="h-full bg-slate-800 rounded-full flex items-center justify-end pr-2 transition-all duration-500"
                     style={{ width: `${r.pct}%` }}
                   >
                     {r.pct >= 15 && <span className="text-[10px] text-white font-bold">{r.pct}%</span>}
@@ -136,7 +132,7 @@ const DashboardCards = ({ summary, weeklySales }) => {
                   </span>
                   <div className="w-full bg-gray-100 rounded-t-lg flex-1 relative overflow-hidden">
                     <div
-                      className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-lg transition-all duration-500"
+                      className="absolute bottom-0 left-0 right-0 bg-slate-800 rounded-t-lg transition-all duration-500"
                       style={{ height: `${heightPct}%` }}
                     />
                   </div>
@@ -156,10 +152,10 @@ const DashboardCards = ({ summary, weeklySales }) => {
           <h3 className="text-base font-bold text-gray-800 mb-4">👤 User Profile (Simulasi)</h3>
           <div className="space-y-3">
             {[
-              { label: 'Pengunjung Baru', value: '62%', bar: 62, color: 'bg-blue-500' },
-              { label: 'Pengunjung Kembali', value: '38%', bar: 38, color: 'bg-emerald-500' },
-              { label: 'Desktop', value: '78%', bar: 78, color: 'bg-purple-500' },
-              { label: 'Mobile', value: '22%', bar: 22, color: 'bg-amber-500' },
+              { label: 'Pengunjung Baru', value: '62%', bar: 62, color: 'bg-slate-800' },
+              { label: 'Pengunjung Kembali', value: '38%', bar: 38, color: 'bg-slate-600' },
+              { label: 'Desktop', value: '78%', bar: 78, color: 'bg-slate-800' },
+              { label: 'Mobile', value: '22%', bar: 22, color: 'bg-slate-500' },
             ].map((item) => (
               <div key={item.label}>
                 <div className="flex justify-between text-sm mb-1">

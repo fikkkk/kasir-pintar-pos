@@ -54,36 +54,36 @@ const QuizPage = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
       {/* Header & Score Summary */}
-      <div className="bg-gradient-to-r from-indigo-700 to-purple-800 rounded-2xl p-6 md:p-8 text-white mb-6 shadow-lg">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 text-white mb-6 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
-              🎯 Kuis &amp; Latihan Interaktif
+            <span className="inline-block px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold mb-2">
+              Kuis &amp; Latihan Interaktif
             </span>
             <h1 className="text-2xl md:text-3xl font-extrabold">Latihan Modul Website (Exercises 1–6)</h1>
-            <p className="text-indigo-100 text-sm mt-1">
+            <p className="text-slate-300 text-sm mt-1">
               Kerjakan seluruh latihan interaktif di bawah ini. Skor Anda tersimpan otomatis di browser.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <div className="bg-white/15 backdrop-blur rounded-xl px-4 py-3 flex items-center gap-3">
-              <Trophy size={28} className="text-yellow-300" />
+            <div className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 flex items-center gap-3">
+              <Trophy size={26} className="text-slate-200" />
               <div>
-                <p className="text-xs text-indigo-100">Progress &amp; Nilai Rata-rata</p>
+                <p className="text-xs text-slate-300">Progress &amp; Nilai Rata-rata</p>
                 <p className="text-lg font-extrabold">
                   {completedCount}/6 Selesai · {avgPct}%
                 </p>
               </div>
             </div>
-            <Link to="/materi" className="bg-white text-indigo-700 font-bold py-3 px-4 rounded-xl text-sm hover:bg-gray-100 flex items-center gap-1.5">
+            <Link to="/materi" className="bg-white text-slate-900 font-bold py-3 px-4 rounded-xl text-sm hover:bg-slate-100 flex items-center gap-1.5">
               <BookOpen size={16} />
               Lihat Materi
             </Link>
             {completedCount > 0 && (
               <button
                 onClick={handleResetAllScores}
-                className="bg-white/10 hover:bg-white/20 text-white py-3 px-3 rounded-xl text-xs font-semibold flex items-center gap-1"
+                className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white py-3 px-3 rounded-xl text-xs font-semibold flex items-center gap-1"
                 title="Reset Semua Skor"
               >
                 <RotateCcw size={14} />
@@ -102,10 +102,10 @@ const QuizPage = () => {
             <button
               key={ex.id}
               onClick={() => setActiveExercise(ex.id)}
-              className={`p-3 rounded-xl text-left border transition-all ${
+              className={`p-3 rounded-xl text-left border transition-colors ${
                 active
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-md'
-                  : 'bg-white text-gray-700 border-gray-200 hover:border-blue-300'
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -118,7 +118,7 @@ const QuizPage = () => {
                   </span>
                 )}
               </div>
-              <p className={`text-[11px] leading-tight ${active ? 'text-blue-100' : 'text-gray-500'}`}>
+              <p className={`text-[11px] leading-tight ${active ? 'text-slate-300' : 'text-slate-500'}`}>
                 {ex.subtitle}
               </p>
             </button>

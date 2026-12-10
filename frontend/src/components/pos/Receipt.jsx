@@ -1,5 +1,6 @@
 import { Printer, X } from 'lucide-react';
 import { SITE_HOST } from '../../utils/site';
+import { getPaymentMethodLabel } from '../../utils/paymentMethods';
 
 const Receipt = ({ transaction, onClose, onPrint }) => {
   if (!transaction) return null;
@@ -59,6 +60,16 @@ const Receipt = ({ transaction, onClose, onPrint }) => {
               <span>Kasir</span>
               <span>{transaction.cashier}</span>
             </div>
+            <div className="flex justify-between">
+              <span>Pembayaran</span>
+              <span className="font-semibold">{getPaymentMethodLabel(transaction.payment_method)}</span>
+            </div>
+            {transaction.notes && (
+              <div className="flex justify-between gap-2">
+                <span>Catatan</span>
+                <span className="text-right">{transaction.notes}</span>
+              </div>
+            )}
           </div>
 
           <div className="receipt-divider border-t border-dashed border-gray-400 my-3" />

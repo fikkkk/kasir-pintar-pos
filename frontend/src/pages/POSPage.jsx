@@ -27,6 +27,8 @@ const POSPage = () => {
   });
 
   const [paidAmount, setPaidAmount] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('tunai');
+  const [paymentNote, setPaymentNote] = useState('');
   const [processing, setProcessing] = useState(false);
   const [receiptData, setReceiptData] = useState(null);
 
@@ -113,12 +115,17 @@ const POSPage = () => {
   const handleClearCart = () => {
     setCartItems([]);
     setPaidAmount('');
+    setPaymentMethod('tunai');
+    setPaymentNote('');
     localStorage.removeItem(CART_STORAGE_KEY);
   };
 
   // Proses transaksi & kurangi stok DB
   const handleProcessTransaction = async () => {
     if (cartItems.length === 0) return;
+
+    const totalAmount = cartItems.reduce((sum, item) => sum + item.sell_price * item.qty, 0);
+    const effectivePaid = paymentMethod === 'tunai' ? Number(paidAmount) : totalAmount;
 
     setProcessing(true);
     try {
@@ -127,7 +134,9 @@ const POSPage = () => {
           product_id: item.id,
           quantity: item.qty,
         })),
-        paid_amount: Number(paidAmount),
+        paid_amount: effectivePaid,
+        payment_method: paymentMethod,
+        notes: paymentNote.trim() || undefined,
       };
 
       const res = await api.post('/transactions', payload);
@@ -162,7 +171,7 @@ const POSPage = () => {
         <div>
           <h1 className="text-xl font-extrabold text-gray-900">Kasir POS (Split-Screen Desktop)</h1>
           <p className="text-xs text-gray-500 flex items-center gap-1.5">
-            <ScanBarcode size={14} className="text-blue-600" />
+            <ScanBarcode size={14} className="text-slate-700" />
             Tip: Ketik/scan barcode lalu tekan <strong>Enter</strong> untuk langsung tambah ke keranjang. Keranjang tersimpan otomatis.
           </p>
         </div>
@@ -195,6 +204,10 @@ const POSPage = () => {
             onClearCart={handleClearCart}
             paidAmount={paidAmount}
             setPaidAmount={setPaidAmount}
+            paymentMethod={paymentMethod}
+            setPaymentMethod={setPaymentMethod}
+            paymentNote={paymentNote}
+            setPaymentNote={setPaymentNote}
             onProcessTransaction={handleProcessTransaction}
             processing={processing}
           />

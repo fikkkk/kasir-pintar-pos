@@ -75,22 +75,22 @@ const DashboardPage = () => {
         <DashboardCards summary={summary} weeklySales={weeklySales} />
       ) : (
         <div className="grid sm:grid-cols-3 gap-5 mb-8">
-          <div className="card bg-gradient-to-br from-blue-600 to-blue-700 text-white">
-            <p className="text-sm text-blue-100">Pendapatan Toko Hari Ini</p>
+          <div className="card bg-slate-900 border-slate-800 text-white">
+            <p className="text-sm text-slate-300">Pendapatan Toko Hari Ini</p>
             <p className="text-2xl font-extrabold mt-1">
               Rp {Number(summary?.total_revenue || 0).toLocaleString('id-ID')}
             </p>
           </div>
           <div className="card">
-            <p className="text-sm text-gray-500">Transaksi Hari Ini</p>
-            <p className="text-2xl font-extrabold text-blue-600 mt-1">
+            <p className="text-sm text-slate-500">Transaksi Hari Ini</p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-1">
               {summary?.total_transactions || 0} Transaksi
             </p>
           </div>
           <div className="card flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Mulai Jualan</p>
-              <p className="text-base font-bold text-gray-800 mt-1">Layar Kasir POS</p>
+              <p className="text-sm text-slate-500">Mulai Jualan</p>
+              <p className="text-base font-bold text-slate-800 mt-1">Layar Kasir POS</p>
             </div>
             <Link to="/pos" className="btn-primary !py-2 !px-4 text-sm">Buka POS</Link>
           </div>
@@ -168,33 +168,33 @@ const DashboardPage = () => {
 
       {/* Quick Actions */}
       <div className="grid sm:grid-cols-3 gap-4 mt-6">
-        <Link to="/pos" className="card hover:border-blue-400 transition-all flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+        <Link to="/pos" className="card hover:border-slate-400 transition-all flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
             <ShoppingCart size={24} />
           </div>
           <div>
-            <p className="font-bold text-gray-800">Halaman Kasir POS</p>
-            <p className="text-xs text-gray-500">Split-screen transaksi cepat</p>
+            <p className="font-bold text-slate-800">Halaman Kasir POS</p>
+            <p className="text-xs text-slate-500">Split-screen transaksi cepat</p>
           </div>
         </Link>
         {isAdmin && (
-          <Link to="/products" className="card hover:border-emerald-400 transition-all flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <Link to="/products" className="card hover:border-slate-400 transition-all flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
               <Package size={24} />
             </div>
             <div>
-              <p className="font-bold text-gray-800">Manajemen Produk</p>
-              <p className="text-xs text-gray-500">Tambah, edit &amp; kelola stok</p>
+              <p className="font-bold text-slate-800">Manajemen Produk</p>
+              <p className="text-xs text-slate-500">Tambah, edit &amp; kelola stok</p>
             </div>
           </Link>
         )}
-        <Link to="/transactions" className="card hover:border-purple-400 transition-all flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+        <Link to="/transactions" className="card hover:border-slate-400 transition-all flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
             <BarChart3 size={24} />
           </div>
           <div>
-            <p className="font-bold text-gray-800">Riwayat &amp; Laporan</p>
-            <p className="text-xs text-gray-500">Filter tanggal &amp; cetak ulang struk</p>
+            <p className="font-bold text-slate-800">Riwayat &amp; Laporan</p>
+            <p className="text-xs text-slate-500">Filter tanggal &amp; cetak ulang struk</p>
           </div>
         </Link>
       </div>

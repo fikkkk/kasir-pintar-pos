@@ -52,7 +52,7 @@ const HomePage = () => {
                 desc: 'Proses transaksi cepat dengan scan barcode, keranjang otomatis, dan cetak struk 58mm/80mm.',
                 to: '/pos',
                 icon: ShoppingCart,
-                color: 'bg-blue-50 text-blue-600',
+                color: 'bg-slate-100 text-slate-800',
                 cta: 'Buka Kasir',
               },
               {
@@ -60,7 +60,7 @@ const HomePage = () => {
                 desc: 'Kelola stok barang, kategori, harga beli/jual, serta peringatan stok menipis real-time.',
                 to: '/products',
                 icon: Package,
-                color: 'bg-emerald-50 text-emerald-600',
+                color: 'bg-slate-100 text-slate-800',
                 cta: 'Kelola Produk',
               },
               {
@@ -68,7 +68,7 @@ const HomePage = () => {
                 desc: 'Pantau omzet harian, detail transaksi pelanggan, serta cetak ulang struk kapan saja.',
                 to: '/transactions',
                 icon: BarChart3,
-                color: 'bg-purple-50 text-purple-600',
+                color: 'bg-slate-100 text-slate-800',
                 cta: 'Lihat Laporan',
               },
               {
@@ -76,23 +76,23 @@ const HomePage = () => {
                 desc: 'Pelajari anatomi URL, 7 tujuan website, proses dev, SERP, kamus istilah, dan latihan 1–6.',
                 to: '/materi',
                 icon: BookOpen,
-                color: 'bg-amber-50 text-amber-600',
+                color: 'bg-slate-100 text-slate-800',
                 cta: 'Baca Materi',
               },
             ].map((item) => (
               <Link
                 key={item.title}
                 to={item.to}
-                className="group p-6 rounded-2xl border border-gray-200 hover:border-blue-400 hover:shadow-lg transition-all bg-white flex flex-col justify-between"
+                className="group p-6 rounded-2xl border border-slate-200 hover:border-slate-400 hover:shadow-sm transition-all bg-white flex flex-col justify-between"
               >
                 <div>
                   <div className={`w-12 h-12 rounded-xl ${item.color} flex items-center justify-center mb-4`}>
                     <item.icon size={24} />
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
+                  <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-1.5 text-sm font-semibold text-blue-600 group-hover:gap-2.5 transition-all">
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-sm font-semibold text-slate-800 group-hover:gap-2.5 transition-all">
                   {item.cta}
                   <ArrowRight size={16} />
                 </div>
@@ -107,8 +107,8 @@ const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">Katalog Produk</span>
-              <h2 className="text-3xl font-extrabold text-gray-900 mt-1">Produk Tersedia di Toko</h2>
+              <span className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Katalog Produk</span>
+              <h2 className="text-3xl font-extrabold text-slate-900 mt-1">Produk Tersedia di Toko</h2>
               <p className="text-gray-500 mt-1">Cari produk atau langsung mulai transaksi melalui halaman Kasir POS.</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -153,7 +153,7 @@ const HomePage = () => {
                     <p className="text-[11px] font-mono text-gray-400">{product.barcode}</p>
                     <h3 className="font-bold text-gray-800 text-sm mt-0.5 truncate">{product.name}</h3>
                     <div className="flex items-center justify-between mt-3">
-                      <span className="text-base font-extrabold text-blue-600">
+                      <span className="text-base font-extrabold text-slate-900">
                         Rp {Number(product.sell_price).toLocaleString('id-ID')}
                       </span>
                       <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${

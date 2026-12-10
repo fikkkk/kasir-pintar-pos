@@ -15,11 +15,23 @@ const pool = mysql.createPool({
   keepAliveInitialDelay: 0,
 });
 
-// Test koneksi saat startup
+// Test koneksi & pastikan kolom payment_method tersedia pada tabel transactions
 pool.getConnection()
-  .then((conn) => {
+  .then(async (conn) => {
     console.log('✅ MySQL connected successfully');
-    conn.release();
+    try {
+      const [cols] = await conn.query("SHOW COLUMNS FROM transactions LIKE 'payment_method'");
+      if (cols.length === 0) {
+        await conn.query(
+          "ALTER TABLE transactions ADD COLUMN payment_method VARCHAR(30) NOT NULL DEFAULT 'tunai' AFTER change_amount"
+        );
+        console.log('✅ Added payment_method column to transactions table');
+      }
+    } catch (schemaErr) {
+      console.warn('⚠️ Schema check skipped:', schemaErr.message);
+    } finally {
+      conn.release();
+    }
   })
   .catch((err) => {
     console.error('❌ MySQL connection failed:', err.message);

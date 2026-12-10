@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Calendar, Eye, Printer, FileText } from 'lucide-react';
 import Receipt from '../components/pos/Receipt';
+import { PAYMENT_METHODS, getPaymentMethodLabel } from '../utils/paymentMethods';
 import api from '../utils/api';
 import toast from 'react-hot-toast';
 
@@ -9,6 +10,7 @@ const TransactionPage = () => {
   const { isAdmin } = useAuth();
   const [transactions, setTransactions] = useState([]);
   const [filterDate, setFilterDate] = useState('');
+  const [filterMethod, setFilterMethod] = useState('');
   const [selectedReceipt, setSelectedReceipt] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -18,6 +20,9 @@ const TransactionPage = () => {
       const params = {};
       if (isAdmin && filterDate) {
         params.date = filterDate;
+      }
+      if (filterMethod) {
+        params.payment_method = filterMethod;
       }
       const res = await api.get('/transactions', { params });
       setTransactions(res.data.data || []);
@@ -30,7 +35,7 @@ const TransactionPage = () => {
 
   useEffect(() => {
     fetchTransactions();
-  }, [filterDate, isAdmin]);
+  }, [filterDate, filterMethod, isAdmin]);
 
   const handleViewDetail = async (id) => {
     try {
@@ -60,24 +65,40 @@ const TransactionPage = () => {
           </p>
         </div>
 
-        {isAdmin && (
-          <div className="flex items-center gap-2">
-            <div className="relative">
-              <Calendar size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input
-                type="date"
-                value={filterDate}
-                onChange={(e) => setFilterDate(e.target.value)}
-                className="input-field pl-9 w-48"
-              />
-            </div>
-            {filterDate && (
-              <button onClick={() => setFilterDate('')} className="btn-secondary text-sm !py-2">
-                Reset
-              </button>
-            )}
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={filterMethod}
+            onChange={(e) => setFilterMethod(e.target.value)}
+            className="input-field w-40 !py-2 text-sm"
+          >
+            <option value="">Semua Metode</option>
+            {PAYMENT_METHODS.map((m) => (
+              <option key={m.id} value={m.id}>{m.label}</option>
+            ))}
+          </select>
+
+          {isAdmin && (
+            <>
+              <div className="relative">
+                <Calendar size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="date"
+                  value={filterDate}
+                  onChange={(e) => setFilterDate(e.target.value)}
+                  className="input-field pl-9 w-44 !py-2 text-sm"
+                />
+              </div>
+              {(filterDate || filterMethod) && (
+                <button
+                  onClick={() => { setFilterDate(''); setFilterMethod(''); }}
+                  className="btn-secondary text-sm !py-2"
+                >
+                  Reset
+                </button>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       {/* Ringkasan */}
@@ -87,12 +108,12 @@ const TransactionPage = () => {
             <p className="text-sm text-gray-500">Total Transaksi Ditampilkan</p>
             <p className="text-2xl font-extrabold text-gray-900">{transactions.length}</p>
           </div>
-          <FileText size={32} className="text-blue-500" />
+          <FileText size={32} className="text-slate-700" />
         </div>
         <div className="card flex items-center justify-between">
           <div>
-            <p className="text-sm text-gray-500">Total Nilai Penjualan</p>
-            <p className="text-2xl font-extrabold text-emerald-600">
+            <p className="text-sm text-slate-500">Total Nilai Penjualan</p>
+            <p className="text-2xl font-extrabold text-emerald-700">
               Rp {totalRevenue.toLocaleString('id-ID')}
             </p>
           </div>
@@ -108,42 +129,48 @@ const TransactionPage = () => {
                 <th className="py-3 px-4">No. Invoice</th>
                 <th className="py-3 px-4">Tanggal &amp; Waktu</th>
                 <th className="py-3 px-4">Kasir</th>
+                <th className="py-3 px-4">Metode</th>
                 <th className="py-3 px-4 text-right">Total</th>
                 <th className="py-3 px-4 text-right">Bayar</th>
                 <th className="py-3 px-4 text-right">Kembalian</th>
                 <th className="py-3 px-4 text-center">Detail / Struk</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan="7" className="py-8 text-center text-gray-400">Memuat data...</td>
+                  <td colSpan="8" className="py-8 text-center text-slate-400">Memuat data...</td>
                 </tr>
               ) : transactions.length === 0 ? (
                 <tr>
-                  <td colSpan="7" className="py-8 text-center text-gray-400">Tidak ada transaksi ditemukan.</td>
+                  <td colSpan="8" className="py-8 text-center text-slate-400">Tidak ada transaksi ditemukan.</td>
                 </tr>
               ) : (
                 transactions.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-gray-50">
-                    <td className="py-3 px-4 font-mono font-bold text-blue-700">{tx.invoice_number}</td>
-                    <td className="py-3 px-4 text-gray-600">
+                  <tr key={tx.id} className="hover:bg-slate-50">
+                    <td className="py-3 px-4 font-mono font-bold text-slate-800">{tx.invoice_number}</td>
+                    <td className="py-3 px-4 text-slate-600">
                       {new Date(tx.transaction_date).toLocaleString('id-ID')}
                     </td>
-                    <td className="py-3 px-4 font-medium text-gray-700">{tx.cashier_name}</td>
-                    <td className="py-3 px-4 text-right font-bold text-gray-900">
+                    <td className="py-3 px-4 font-medium text-slate-700">{tx.cashier_name}</td>
+                    <td className="py-3 px-4">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                        {getPaymentMethodLabel(tx.payment_method)}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4 text-right font-bold text-slate-900">
                       Rp {Number(tx.total_amount).toLocaleString('id-ID')}
                     </td>
-                    <td className="py-3 px-4 text-right text-gray-600">
+                    <td className="py-3 px-4 text-right text-slate-600">
                       Rp {Number(tx.paid_amount).toLocaleString('id-ID')}
                     </td>
-                    <td className="py-3 px-4 text-right text-emerald-600 font-semibold">
+                    <td className="py-3 px-4 text-right text-emerald-700 font-semibold">
                       Rp {Number(tx.change_amount).toLocaleString('id-ID')}
                     </td>
                     <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => handleViewDetail(tx.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 text-xs font-semibold transition-colors"
                       >
                         <Eye size={14} />
                         <Printer size={14} />
