@@ -1,4 +1,5 @@
 import { Printer, X } from 'lucide-react';
+import { SITE_HOST } from '../../utils/site';
 
 const Receipt = ({ transaction, onClose, onPrint }) => {
   if (!transaction) return null;
@@ -39,7 +40,7 @@ const Receipt = ({ transaction, onClose, onPrint }) => {
             <p className="receipt-store-name text-lg font-bold">KASIR PINTAR POS</p>
             <p className="text-xs text-gray-500">Jl. Teknologi No. 42, Jakarta Selatan</p>
             <p className="text-xs text-gray-500">Telp: (021) 1234-5678</p>
-            <p className="text-xs text-gray-500">www.kasirpintar-pos.co.id</p>
+            <p className="text-xs text-gray-500">{SITE_HOST}</p>
           </div>
 
           <div className="receipt-divider border-t border-dashed border-gray-400 my-3" />

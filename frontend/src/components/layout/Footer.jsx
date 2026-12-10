@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Heart, ExternalLink, Mail, Phone, MapPin } from 'lucide-react';
+import { SITE_URL } from '../../utils/site';
 
 const Footer = () => {
   return (
@@ -16,7 +17,10 @@ const Footer = () => {
               Solusi Point of Sale modern untuk bisnis Anda. Kelola transaksi, stok, dan laporan penjualan dengan mudah.
             </p>
             <p className="text-xs text-gray-500">
-              🌐 https://www.kasirpintar-pos.co.id
+              🌐{' '}
+              <a href={SITE_URL} className="hover:text-white transition-colors underline-offset-2 hover:underline">
+                {SITE_URL}
+              </a>
             </p>
           </div>
 

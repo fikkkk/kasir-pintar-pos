@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { SITE_URL } from '../../utils/site';
 import {
   Menu, X, Home, ShoppingCart, Package, BarChart3, BookOpen, HelpCircle,
   LogIn, LogOut, User, ChevronDown, Search, LayoutDashboard, Phone, Globe,
@@ -77,7 +78,12 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Globe size={13} className="text-yellow-300" />
-            <span className="font-mono text-white font-semibold">https://www.kasirpintar-pos.co.id</span>
+            <a
+              href={SITE_URL}
+              className="font-mono text-white font-semibold hover:text-yellow-300 transition-colors underline-offset-2 hover:underline"
+            >
+              {SITE_URL}
+            </a>
             <span className="hidden sm:inline text-blue-300">|</span>
             <span className="hidden sm:inline">Solusi Point of Sale Modern &amp; Edukasi Web Bisnis UMKM</span>
           </div>

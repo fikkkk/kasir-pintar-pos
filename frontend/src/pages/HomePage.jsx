@@ -10,6 +10,7 @@ import CTASection from '../components/home/CTASection';
 import Testimonials from '../components/home/Testimonials';
 import SubscriberForm from '../components/home/SubscriberForm';
 import api from '../utils/api';
+import { SITE_URL } from '../utils/site';
 import toast from 'react-hot-toast';
 
 const HomePage = () => {
@@ -350,7 +351,12 @@ const HomePage = () => {
                   <Globe size={20} className="text-blue-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-gray-800">Website Resmi</p>
-                    <p className="font-mono text-blue-600">https://www.kasirpintar-pos.co.id</p>
+                    <a
+                      href={SITE_URL}
+                      className="font-mono text-blue-600 hover:underline break-all"
+                    >
+                      {SITE_URL}
+                    </a>
                   </div>
                 </div>
               </div>
