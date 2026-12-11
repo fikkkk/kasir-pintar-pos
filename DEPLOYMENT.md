@@ -112,7 +112,24 @@ Arsitektur gratis yang direkomendasikan:
 5. Klik **Deploy Web Service**. Setelah selesai, salin URL backend (misal: `https://kasir-pintar-api.onrender.com`).
 6. Uji endpoint health check: buka `https://kasir-pintar-api.onrender.com/api/health`.
 
-### Tahap D — Deploy Frontend ke Vercel
+### Tahap D — Deploy Frontend ke Vercel atau Netlify
+
+#### Opsi 1: Deploy ke Netlify
+Konfigurasi Netlify sudah disiapkan di file `netlify.toml` (root) dan `frontend/public/_redirects`.
+
+1. Login ke **Netlify.com** menggunakan GitHub.
+2. Klik **Add new site** → **Import an existing project** → pilih repo `kasir-pintar-pos`.
+3. Pastikan konfigurasi build sesuai (otomatis terbaca dari `netlify.toml`):
+   - **Base directory**: `frontend`
+   - **Build command**: `npm run build`
+   - **Publish directory**: `frontend/dist` *(atau `dist` jika relatif terhadap Base directory)*
+4. Buka **Environment variables** dan tambahkan:
+   - Key: `VITE_API_URL`
+   - Value: `https://kasir-pintar-api.onrender.com/api` *(sesuaikan dengan URL Render/Koyeb Anda + `/api`)*
+5. Klik **Deploy site**.
+6. Setelah URL Netlify jadi (misal: `https://kasir-pintar.netlify.app`), kembali ke **Render** dan pastikan `CORS_ORIGIN` sudah diisi persis dengan URL Netlify tersebut (tanpa garis miring `/` di akhir).
+
+#### Opsi 2: Deploy ke Vercel
 1. Login ke **Vercel.com** menggunakan GitHub.
 2. Klik **Add New Project** → pilih repo `kasir-pintar-pos`.
 3. Isi konfigurasi:
@@ -126,4 +143,4 @@ Arsitektur gratis yang direkomendasikan:
 5. Klik **Deploy**.
 6. Setelah URL Vercel jadi (misal: `https://kasir-pintar.vercel.app`), kembali ke **Render** dan pastikan `CORS_ORIGIN` sudah diisi persis dengan URL Vercel tersebut (tanpa garis miring `/` di akhir).
 
-> **Catatan**: File `frontend/vercel.json` sudah disertakan agar refresh halaman pada route React Router (`/pos`, `/materi`, `/quiz`, dll.) tidak menghasilkan error 404 di Vercel.
+> **Catatan**: File `netlify.toml`, `frontend/public/_redirects`, dan `frontend/vercel.json` sudah disertakan agar refresh halaman pada route React Router (`/pos`, `/materi`, `/quiz`, dll.) tidak menghasilkan error 404 di Netlify maupun Vercel.
